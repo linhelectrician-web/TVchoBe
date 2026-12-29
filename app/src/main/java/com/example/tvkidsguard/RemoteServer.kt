@@ -10,7 +10,7 @@ class RemoteServer(private val c: Context) : Thread() {
 
     override fun run() {
         try {
-            val s = ServerSocket(8080).also { server = it }
+            val s = ServerSocket(8081).also { server = it }
             while (!s.isClosed) try { s.accept().use(::handle) } catch (e: Exception) {}
         } catch (e: Exception) {}
     }

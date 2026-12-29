@@ -301,7 +301,7 @@ class MainActivity : AppCompatActivity() {
             .flatMap { it.inetAddresses.toList() }
             .firstOrNull { it is java.net.Inet4Address && it.isSiteLocalAddress }?.hostAddress
         layout.addView(TextView(this).apply {
-            text = "Điều khiển từ điện thoại: http://${ip ?: "IP-tivi"}:8080"
+            text = "Điều khiển từ điện thoại: http://${ip ?: "IP-tivi"}:8081"
             setTextColor(Color.parseColor("#38BDF8"))
             setPadding(0, 12, 0, 12)
         })

@@ -49,6 +49,17 @@
                 <action android:name="restart" />
             </intent-filter>
         </receiver>
+				
+       <receiver
+    android:name=".BootReceiver"
+    android:directBootAware="true"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="restart" />
+    </intent-filter>
+</receiver>
 
         <receiver
             android:name=".GuardDeviceAdminReceiver"

@@ -13,12 +13,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Ensure Gradle Wrapper & Build Debug APK
         run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-          fi
           chmod +x ./gradlew
           ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
